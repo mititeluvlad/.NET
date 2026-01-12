@@ -1,0 +1,74 @@
+﻿@model BookZone.Models.Category
+
+@{
+    ViewData["Title"] = "Categorie: " + Model.Name;
+}
+
+<h2 class="mt-4">@Model.Name</h2>
+<hr />
+
+<div class="mb-4">
+    <dl class="row">
+        <dt class="col-sm-3">Nume</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+    </dl>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-controller="Categories"
+           asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-warning me-2">
+            Editeaza categoria
+        </a>
+    }
+
+    <a asp-controller="Categories"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Inapoi la categorii
+    </a>
+</div>
+
+<h3 class="mt-5">Carti din aceasta categorie</h3>
+<hr />
+
+@if (Model.Books == null || !Model.Books.Any())
+{
+    <p class="text-muted">Nu exista carti in aceasta categorie.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var book in Model.Books)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="@book.Image"
+                         class="card-img-top"
+                         alt="Coperta @book.Title"
+                         style="height:300px; object-fit:cover;" />
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@book.Title</h5>
+
+                        <p class="card-text text-muted truncate">
+                            @Html.Raw(book.Description)
+                        </p>
+
+                        <p class="mt-auto">
+                            <strong>@book.Price RON</strong>
+                        </p>
+
+                        <a asp-controller="Books"
+                           asp-action="Show"
+                           asp-route-id="@book.Id"
+                           class="btn btn-sm btn-info">
+                            Vezi detalii
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

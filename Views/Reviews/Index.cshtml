@@ -1,0 +1,62 @@
+﻿@{
+    ViewData["Title"] = "Lista Review-uri";
+}
+
+<h1>Toate Review-urile</h1>
+<hr />
+@if (ViewBag.message != null)
+{
+    var alertClass = (string)TempData["messageType"] ?? "alert-success";
+    <div class="alert @alertClass" role="alert">
+        @ViewBag.message
+    </div>
+}
+
+@if (ViewBag.reviews != null && ((IEnumerable<BookZone.Models.Review>)ViewBag.reviews).Any())
+{
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Carte</th>
+                <th>Utilizator</th>
+                <th>Continut Review</th>
+                <th>Rating</th>
+                <th>Data</th>
+                <th>Actiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var review in (IEnumerable<BookZone.Models.Review>)ViewBag.reviews)
+            {
+                <tr>
+
+                    <td><a href="/Books/Show/@review.BookId">@review.Book.Title</a></td>
+                    <td>@review.User.UserName</td>
+
+                    <td style="max-width: 400px;">@review.Content</td>
+                    <td>@review.Rating / 5</td>
+                    <td>@review.Date.ToString("dd.MM.yyyy HH:mm")</td>
+
+                    <td style="width: 150px;">
+                        @if (ViewBag.CurrentUserId == review.UserId)
+                        {
+                            <a href="/Reviews/Edit/@review.Id" class="btn btn-sm btn-warning">Editeaza</a>
+                            <form method="post" action="/Reviews/Delete/@review.Id" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Esti sigur ca vrei sa stergi acest review?');">
+                                    Șterge
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        Momentan nu exista review-uri în baza de date.
+    </div>
+}

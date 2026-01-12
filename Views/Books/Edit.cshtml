@@ -1,0 +1,78 @@
+﻿@model BookZone.Models.Book
+@{
+    ViewData["Title"] = "Editeaza";
+}
+
+<h2 class="mt-4"><i class="bi bi-pencil"></i> Editeaza Cartea: @Model.Title</h2>
+<hr />
+
+<form asp-controller="Books" asp-action="Edit" method="post" asp-route-id="@Model.Id">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">Titlu</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Descriere</label>
+                <textarea asp-for="Description" class="summernote" rows="5"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+
+            <div class="mb-3">
+                <label asp-for="Stock" class="form-label">Stoc</label>
+                <input asp-for="Stock" class="form-control" type="number" />
+                <span asp-validation-for="Stock" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label">Pret (RON)</label>
+                <input asp-for="Price" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label">Categorie</label>
+                <select asp-for="CategoryId" asp-items="@(SelectList)ViewBag.Categories" class="form-select">
+                    <option value="">Selecteaza Categoria</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Editura (nume nou)</label>
+            <input type="text"
+                   name="PublisherName"
+                   class="form-control"
+                   placeholder="Introdu numele editurii" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email editura</label>
+            <input type="email"
+                   name="PublisherEmail"
+                   class="form-control"
+                   placeholder="email@editura.ro" />
+        </div>
+
+
+
+    </div>
+
+    <button type="submit" class="btn btn-success btn-lg mt-4">
+        <i class="bi bi-save"></i> Salveaza Modificarile
+    </button>
+    <a asp-controller="Books" asp-action="Index" class="btn btn-secondary btn-lg mt-4">Anuleaza</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

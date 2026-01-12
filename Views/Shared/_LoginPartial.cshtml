@@ -1,0 +1,89 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav align-items-center gap-3">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 fw-semibold"
+               href="#"
+               role="button"
+               data-bs-toggle="dropdown"
+               aria-expanded="false">
+                <span class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center"
+                      style="width:32px;height:32px;">
+                    <i class="bi bi-person-fill"></i>
+                </span>
+                @User.Identity?.Name
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                <li>
+                    <a class="dropdown-item d-flex align-items-center gap-2"
+                       asp-area="Identity"
+                       asp-page="/Account/Manage/Index">
+                        <i class="bi bi-gear"></i>Profil
+                    </a>
+                </li>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <li>
+                        <span class="dropdown-item-text text-warning fw-semibold">
+                            <i class="bi bi-shield-lock me-1"></i>Admin
+                        </span>
+                    </li>
+                }
+                else if (User.IsInRole("Contributor"))
+                {
+                    <li>
+                        <span class="dropdown-item-text text-info fw-semibold">
+                            <i class="bi bi-pencil-square me-1"></i>Contributor
+                        </span>
+                    </li>
+                }
+                else
+                {
+                    <li>
+                        <span class="dropdown-item-text text-secondary fw-semibold">
+                            <i class="bi bi-person me-1"></i>User
+                        </span>
+                    </li>
+                }
+
+                <li><hr class="dropdown-divider" /></li>
+
+                <li>
+                    <form asp-area="Identity"
+                          asp-page="/Account/Logout"
+                          asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                          class="px-3">
+                        <button type="submit"
+                                class="btn btn-outline-warning btn-sm w-100 fw-semibold">
+                            <i class="bi bi-box-arrow-right me-1"></i>Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="btn btn-outline-light btn-sm px-3 fw-semibold"
+               asp-area="Identity"
+               asp-page="/Account/Login">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Login
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="btn btn-warning btn-sm px-3 fw-semibold text-dark"
+               asp-area="Identity"
+               asp-page="/Account/Register">
+                <i class="bi bi-person-plus me-1"></i>Register
+            </a>
+        </li>
+    }
+</ul>

@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Categorii";
+}
+
+<h2 class="mt-4">Categorii</h2>
+<hr />
+
+@if (TempData.ContainsKey("message"))
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @ViewBag.message
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <a asp-controller="Categories"
+       asp-action="New"
+       class="btn btn-primary mb-4">
+        Adaugă categorie nouă
+    </a>
+}
+
+@if (ViewBag.categories != null && ViewBag.categories.Count > 0)
+{
+    <div class="row">
+        @foreach (var category in ViewBag.categories)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@category.Name</h5>
+
+                        <a asp-controller="Categories"
+                           asp-action="Show"
+                           asp-route-id="@category.Id"
+                           class="btn btn-outline-info mt-auto mb-2">
+                            Vezi cărțile din categorie
+                        </a>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <div class="d-flex justify-content-between">
+                                <a asp-controller="Categories"
+                                   asp-action="Edit"
+                                   asp-route-id="@category.Id"
+                                   class="btn btn-sm btn-warning">
+                                    Editează
+                                </a>
+
+                                <form asp-controller="Categories"
+                                      asp-action="Delete"
+                                      asp-route-id="@category.Id"
+                                      method="post"
+                                      onsubmit="return confirm('Ești sigur că vrei să ștergi categoria @category.Name?');">
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger">
+                                        Șterge
+                                    </button>
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        Nu există categorii definite în sistem.
+    </div>
+}

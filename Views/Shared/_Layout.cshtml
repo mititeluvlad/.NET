@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BookZone</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BookZone.styles.css" asp-append-version="true" />
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-lite.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            color: #212529;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .navbar {
+            background: rgba(0,0,0,0.75) !important;
+            backdrop-filter: blur(8px);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            color: #ffc107 !important;
+        }
+
+        .navbar .nav-link {
+            color: #e9ecef !important;
+            margin-right: 14px;
+            position: relative;
+            transition: all 0.25s ease;
+        }
+
+            .navbar .nav-link::after {
+                content: "";
+                position: absolute;
+                bottom: -4px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background-color: #ffc107;
+                transition: width 0.25s ease;
+            }
+
+            .navbar .nav-link:hover::after {
+                width: 100%;
+            }
+
+            .navbar .nav-link:hover {
+                color: #ffc107 !important;
+            }
+
+        main {
+            background: transparent;
+        }
+
+        .container-main {
+            padding: 30px;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.85);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+            footer span {
+                color: #ffc107;
+                font-weight: 600;
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ffb347, #ffcc33);
+            border: none;
+            color: #212529;
+            font-weight: 600;
+        }
+
+            .btn-primary:hover {
+                background: linear-gradient(135deg, #ffcc33, #ffb347);
+                color: #212529;
+            }
+
+        .btn-outline-primary {
+            border-color: #ffcc33;
+            color: #ffcc33;
+        }
+
+            .btn-outline-primary:hover {
+                background-color: #ffcc33;
+                color: #212529;
+            }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-book-half me-2"></i>BookZone
+                </a>
+
+                <button class="navbar-toggler text-light" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Books" asp-action="Requests">Aprobari</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Books" asp-action="Index">Carti</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Categories" asp-action="Index">Categorii</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Users" asp-action="Index">Utilizatori</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Orders" asp-action="Cart">Cos</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Wishlists" asp-action="Index">Wishlist</a></li>
+                        }
+
+                        @if (User.IsInRole("Contributor"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Books" asp-action="Index">Carti</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Books" asp-action="MyBooks">Cartile publicate</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Books" asp-action="New">Adauga</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Books" asp-action="Requests">Aprobari</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Orders" asp-action="Cart">Cos</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Wishlists" asp-action="Index">Wishlist</a></li>
+                        }
+
+                        @if (User.IsInRole("User"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Books" asp-action="Index">Carti</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Categories" asp-action="Index">Categorii</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Orders" asp-action="Cart">Cos</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Wishlists" asp-action="Index">Wishlist</a></li>
+                        }
+                    </ul>
+
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container my-5">
+        <div class="glass container-main">
+            <main role="main">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <footer class="py-3 mt-auto">
+        <div class="container text-center">
+            <p class="mb-0">&copy; @DateTime.Now.Year - <span>BookZone</span></p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-lite.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/Summernote.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

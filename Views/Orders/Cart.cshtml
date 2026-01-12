@@ -1,0 +1,50 @@
+﻿@model BookZone.Models.Order
+
+<h2>Cosul meu</h2>
+
+@if (!Model.OrderBooks.Any())
+{
+    <p>Cosul este gol</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Carte</th>
+                <th>Pret</th>
+                <th>Cantitate</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderBooks)
+            {
+                <tr>
+                    <td>@item.Book.Title</td>
+                    <td>@item.Book.Price</td>
+                    <td>@item.Quantity</td>
+                    <td>@(item.Book.Price* item.Quantity)</td>
+                    <td>
+                        <form method="post" asp-action="RemoveItem">
+                            <input type="hidden" name="orderBookId" value="@item.Id" />
+                            <button class="btn btn-danger btn-sm">Sterge</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>Total: @Model.OrderBooks.Sum(o => o.Book.Price * o.Quantity)</h4>
+
+    <form method="post" asp-action="Checkout">
+        <div class="mb-3">
+            <label>Adresa livrare</label>
+            <input name="Address" class="form-control" required />
+        </div>
+
+        <button type="submit" class="btn btn-success">Finalizare comanda</button>
+    </form>
+}

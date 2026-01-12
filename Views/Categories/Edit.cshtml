@@ -1,0 +1,37 @@
+﻿@model BookZone.Models.Category
+
+@{
+    ViewData["Title"] = "Editeaza Categoria: " + Model.Name;
+}
+
+<h1>Editeaza Categoria: @Model.Name</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" action="/Categories/Edit/@Model.Id">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <br />
+            <div class="form-group">
+                <button type="submit" class="btn btn-success">Salveaza Modificarile</button>
+                <a href="/Categories/Index" class="btn btn-secondary">Anuleaza</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

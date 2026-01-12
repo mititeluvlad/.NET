@@ -1,0 +1,39 @@
+﻿<h2>Comenzile mele</h2>
+
+@if (ViewBag.CurrentCart != null)
+{
+    <a asp-action="Cart" class="btn btn-primary mb-3">Vezi cosul curent</a>
+}
+
+@if (((List<BookZone.Models.Order>)ViewBag.Orders).Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Data</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in ViewBag.Orders)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.Date</td>
+                    <td>@order.TotalAmount</td>
+                    <td>
+                        <a asp-action="Show" asp-route-id="@order.Id" class="btn btn-info btn-sm">
+                            Detalii
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Nu exista comenzi</p>
+}

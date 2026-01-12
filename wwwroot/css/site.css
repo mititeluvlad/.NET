@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Permanent+Marker&family=Roboto:wght@300;400;500;700&display=swap');
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 80px;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #212529;
+}
+
+.font-montserrat {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.font-roboto {
+    font-family: 'Roboto', sans-serif;
+}
+
+.font-logo {
+    font-family: 'Permanent Marker', cursive;
+    letter-spacing: 1px;
+}
+
+    .font-logo:hover {
+        color: #ffc107 !important;
+    }
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ffb347, #ffcc33);
+    border: none;
+    color: #212529;
+}
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #ffcc33, #ffb347);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+.btn-outline-primary {
+    border-color: #ffcc33;
+    color: #ffcc33;
+}
+
+    .btn-outline-primary:hover {
+        background-color: #ffcc33;
+        color: #212529;
+    }
+
+.form-control {
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+    .form-control:focus {
+        border-color: #ffcc33;
+        box-shadow: 0 0 0 0.15rem rgba(255, 204, 51, 0.35);
+    }
+
+.navbar {
+    background: rgba(0,0,0,0.75) !important;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+a.nav-link {
+    color: #e9ecef !important;
+    font-weight: 500;
+    margin-right: 12px;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+    a.nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: #ffc107;
+        transition: width 0.25s ease;
+    }
+
+    a.nav-link:hover {
+        color: #ffc107 !important;
+    }
+
+        a.nav-link:hover::after {
+            width: 100%;
+        }
+
+.logoutbtn {
+    color: #e9ecef !important;
+}
+
+    .logoutbtn:hover {
+        color: #ffc107 !important;
+    }
+
+.card {
+    border-radius: 18px;
+    border: none;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .card img {
+        border-radius: 14px;
+    }
+
+.footer-position {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.85);
+    color: #adb5bd;
+    text-align: center;
+    box-shadow: 0 -6px 18px rgba(0,0,0,0.4);
+}
+
+    .footer-position span {
+        color: #ffc107;
+        font-weight: 600;
+    }
+
+.note-editor {
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+
+    .note-editor .dropdown-toggle::after {
+        display: none;
+    }
+
+.truncate {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+}
+
+.star-rating span {
+    font-size: 32px;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+    .star-rating span:hover {
+        transform: scale(1.25);
+    }
+
+    .star-rating span.active {
+        color: #ffc107;
+    }
+
+.navbar {
+    position: relative;
+    z-index: 1050;
+}
+
+.dropdown-menu {
+    z-index: 3000 !important;
+    border-radius: 14px;
+    padding: 12px;
+    animation: dropdownFade 0.25s ease forwards;
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.glass {
+    overflow: visible !important;
+    transform: none !important;
+}

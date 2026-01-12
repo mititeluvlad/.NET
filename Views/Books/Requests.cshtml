@@ -1,0 +1,65 @@
+﻿@model IEnumerable<BookZone.Models.Book>
+
+<h2>Carti in asteptare</h2>
+<hr />
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Nu exista request-uri.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Titlu</th>
+                <th>Contributor</th>
+                <th>Categorie</th>
+                <th>Actiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@book.User?.UserName</td>
+                    <td>@book.Category.Name</td>
+
+                    <td>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <form asp-action="Approve"
+                                  asp-route-id="@book.Id"
+                                  method="post"
+                                  class="d-inline">
+                                <button class="btn btn-success btn-sm">
+                                    Aproba
+                                </button>
+                            </form>
+
+                            <form asp-action="Reject"
+                                  asp-route-id="@book.Id"
+                                  method="post"
+                                  class="d-inline">
+                                <button class="btn btn-danger btn-sm">
+                                    Respinge
+                                </button>
+                            </form>
+                        }
+                        else if (User.IsInRole("Contributor"))
+                        {
+                            if (!book.Seen)
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    In asteptare
+                                </span>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+}

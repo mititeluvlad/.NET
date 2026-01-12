@@ -1,0 +1,32 @@
+﻿@model BookZone.Models.Order
+
+<h2>Comanda #@Model.Id</h2>
+
+<p>Data: @Model.Date</p>
+<p>Adresa: @Model.Address</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Carte</th>
+            <th>Pret</th>
+            <th>Cantitate</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderBooks)
+        {
+            <tr>
+                <td>@item.Book.Title</td>
+                <td>@item.Book.Price</td>
+                <td>@item.Quantity</td>
+                <td>@(item.Book.Price* item.Quantity)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>Total comanda: @Model.TotalAmount</h4>
+
+<a asp-action="Index" class="btn btn-secondary">Inapoi</a>

@@ -1,0 +1,75 @@
+﻿@model BookZone.Models.Wishlist
+
+@{
+    ViewBag.Title = "Wishlist";
+}
+
+<h2>Wishlist</h2>
+
+@if (TempData["message"] != null)
+{
+    <div class="alert alert-@TempData["messageType"]">
+        @TempData["message"]
+    </div>
+}
+
+@if (Model == null || Model.WishlistBooks == null || !Model.WishlistBooks.Any())
+{
+    <p>Wishlist-ul este gol.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Imagine</th>
+                <th>Carte</th>
+                <th>Pret</th>
+                <th>Status</th>
+                <th>Actiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.WishlistBooks)
+            {
+                <tr>
+                    <td>
+                        <img src="@item.Book.Image"
+                             alt="@item.Book.Title"
+                             style="width:80px; height:auto;" />
+                    </td>
+                    <td>@item.Book.Title</td>
+                    <td>@item.Book.Price</td>
+                    <td>
+                        @if (item.Book.Stock > 0)
+                        {
+                            <span class="text-success">In stoc</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">Stoc epuizat</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.Book.Stock > 0)
+                        {
+                            <form asp-action="MoveToCart" method="post" style="display:inline">
+                                <input type="hidden" name="bookId" value="@item.BookId" />
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Muta in cos
+                                </button>
+                            </form>
+                        }
+
+                        <form asp-action="Delete" method="post" style="display:inline">
+                            <input type="hidden" name="bookId" value="@item.BookId" />
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Sterge
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
